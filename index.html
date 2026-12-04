@@ -229,6 +229,9 @@
       <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- Cards injected dynamically via JavaScript so they can be filtered & customized -->
       </div>
+      <div id="showMoreWrap" style="display:none;justify-content:center;padding-top:8px">
+        <button id="showMoreBtn" type="button" onclick="toggleShowMore()" style="padding:12px 28px;border-radius:9999px;font-size:14px;font-weight:600;color:#f3ece4;background:#151011;border:1px solid rgba(255,255,255,.25);cursor:pointer"></button>
+      </div>
     </section>
 
     <!-- ==================== 7. SERVICES SECTION ("من الفكرة للتسليم.") ==================== -->
@@ -290,6 +293,66 @@
           </div>
           <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
             فيديوهات بتبان حقيقية وتشد الانتباه.
+          </p>
+        </div>
+
+        <!-- Service 05 -->
+        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
+          <span class="font-en text-[11px] font-bold text-mutedText mb-2">05</span>
+          <div class="flex items-baseline gap-2.5 mb-2">
+            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">إدارة السوشيال ميديا</h3>
+            <span class="font-en text-xs text-mutedText">Social media management</span>
+          </div>
+          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+            إدارة حساباتك على السوشيال ميديا: جدول نشر، تصميم ومتابعة التفاعل.
+          </p>
+        </div>
+
+        <!-- Service 06 -->
+        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
+          <span class="font-en text-[11px] font-bold text-mutedText mb-2">06</span>
+          <div class="flex items-baseline gap-2.5 mb-2">
+            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">صانع محتوى</h3>
+            <span class="font-en text-xs text-mutedText">Content creator</span>
+          </div>
+          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+            محتوى بيظهر قدام الكاميرا ويتكلم بلسان البراند وبأسلوب قريب من الناس.
+          </p>
+        </div>
+
+        <!-- Service 07 -->
+        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
+          <span class="font-en text-[11px] font-bold text-mutedText mb-2">07</span>
+          <div class="flex items-baseline gap-2.5 mb-2">
+            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">كتابة سكريبت</h3>
+            <span class="font-en text-xs text-mutedText">Script writing</span>
+          </div>
+          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+            سكريبت مكتوب للفيديو: بداية تشد، كلام واضح ونهاية فيها دعوة للتصرف.
+          </p>
+        </div>
+
+        <!-- Service 08 -->
+        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
+          <span class="font-en text-[11px] font-bold text-mutedText mb-2">08</span>
+          <div class="flex items-baseline gap-2.5 mb-2">
+            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">أفكار إبداعية</h3>
+            <span class="font-en text-xs text-mutedText">Creative ideas</span>
+          </div>
+          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+            أفكار فيديوهات جديدة بتميز البراند وتفرق عن اللي حواليه.
+          </p>
+        </div>
+
+        <!-- Service 09 -->
+        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
+          <span class="font-en text-[11px] font-bold text-mutedText mb-2">09</span>
+          <div class="flex items-baseline gap-2.5 mb-2">
+            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">خطط تسويقية</h3>
+            <span class="font-en text-xs text-mutedText">Marketing plans</span>
+          </div>
+          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+            خطة محتوى وتسويق على قد هدف البراند والميزانية، من الفكرة للنتيجة.
           </p>
         </div>
       </div>
@@ -585,12 +648,19 @@
       else { img.remove(); }
     }
 
+    // Show the first batch of cards, the button reveals the rest
+    const PROJECTS_FIRST_BATCH = 6;
+    let showAllProjects = false;
+
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
       grid.innerHTML = '';
+      let matched = 0;
 
       appData.projects.forEach((project, idx) => {
         if (currentFilter !== 'ALL' && project.clientTag !== currentFilter) return;
+        matched++;
+        if (!showAllProjects && matched > PROJECTS_FIRST_BATCH) return;
 
         const glowClass = project.theme === 'teal' ? 'card-glow-teal' : 'card-glow-crimson';
 
@@ -645,11 +715,26 @@
 
         grid.appendChild(card);
       });
+
+      const wrap = document.getElementById('showMoreWrap');
+      const btn = document.getElementById('showMoreBtn');
+      if (matched > PROJECTS_FIRST_BATCH) {
+        wrap.style.display = 'flex';
+        btn.textContent = showAllProjects ? 'عرض أقل · Show less' : 'عرض المزيد · Show more';
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
+    function toggleShowMore() {
+      showAllProjects = !showAllProjects;
+      renderProjects();
     }
 
     // Filter Projects by Client Tag
     function filterWork(tag, btnEl) {
       currentFilter = tag;
+      showAllProjects = false;
       document.querySelectorAll('.client-pill').forEach(btn => {
         btn.classList.remove('bg-cream', 'text-[#110d0e]', 'border-cream');
         btn.classList.add('bg-cardSurface', 'text-mutedText', 'border-cardBorder');
