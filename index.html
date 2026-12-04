@@ -609,7 +609,15 @@
       const project = appData.projects[index];
       document.getElementById('modalCategory').textContent = `${project.id} — ${project.category}`;
       document.getElementById('modalTitle').textContent = project.title;
-      document.getElementById('modalDesc').textContent = project.desc;
+      const descEl = document.getElementById('modalDesc');
+      descEl.textContent = project.desc;
+      if (project.videoUrl && /youtu/.test(project.videoUrl)) {
+        const a = document.createElement('a');
+        a.href = project.videoUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = ' · افتح على يوتيوب ↗';
+        a.className = 'text-cream underline';
+        descEl.appendChild(a);
+      }
       document.getElementById('quickVideoUrlInput').value = project.videoUrl || '';
 
       renderModalPlayer(project);
@@ -621,6 +629,12 @@
 
     function renderModalPlayer(project) {
       const container = document.getElementById('modalPlayerContainer');
+      container.style.cssText = '';
+      if (project.videoUrl && /youtube\.com\/shorts\//.test(project.videoUrl)) {
+        container.style.aspectRatio = '9 / 16';
+        container.style.width = 'min(100%, 38vh)';
+        container.style.margin = '0 auto';
+      }
       const parsed = parseEmbedUrl(project.videoUrl);
 
       if (!parsed) {
