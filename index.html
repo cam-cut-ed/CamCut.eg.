@@ -204,30 +204,24 @@
         <button onclick="filterWork('ALL', this)" class="client-pill active-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cream text-[#110d0e] border border-cream transition">
           الكل
         </button>
-        <button onclick="filterWork('GEGE', this)" class="client-pill font-en px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          GEGE
-        </button>
-        <button onclick="filterWork('Cam Cut', this)" class="client-pill font-en px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          Cam Cut
+        <button onclick="filterWork('محلات', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
+          محلات · Shop
         </button>
         <button onclick="filterWork('عيادة أسنان', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
           عيادة أسنان
         </button>
-        <button onclick="filterWork('Mini Me', this)" class="client-pill font-en px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          Mini Me
+        <button onclick="filterWork('تصوير منتجات', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
+          تصوير منتجات · Product Photography
         </button>
       </div>
     </section>
 
-    <!-- ==================== 6. SELECTED WORK SECTION ("شغل بيتشاف.") ==================== -->
+    <!-- ==================== 6. SELECTED WORK SECTION ("مشاريعنا.") ==================== -->
     <section id="work" class="space-y-6 scroll-mt-20">
       <!-- Section Header -->
       <div class="space-y-1.5">
-        <p class="text-[11px] sm:text-xs text-mutedText font-medium">
-          <span class="font-en">Selected work</span> · أعمال مختارة
-        </p>
-        <h2 class="text-3xl sm:text-4xl font-black text-cream tracking-tight">
-          شغل بيتشاف.
+        <h2 dir="ltr" style="text-align:right" class="font-en text-3xl sm:text-4xl font-black text-cream tracking-tight">
+          Projects.
         </h2>
       </div>
 
@@ -445,9 +439,9 @@
       projects: [
         {
           id: '01',
-          clientTag: 'GEGE',
+          clientTag: 'محلات',
           category: 'محلات · Event reel',
-          title: 'GEGE',
+          title: 'Shop 01',
           desc: 'ريل فعالية داخل المحل: طبل، سكيتن، هدايا وزحمة.',
           theme: 'crimson',
           placeholderBadge: false,
@@ -465,16 +459,6 @@
         },
         {
           id: '03',
-          clientTag: 'Cam Cut',
-          category: 'إعلان · Brand',
-          title: 'إعلان Cam Cut',
-          desc: '٣٢ ثانية، لقطات متسلسلة بكلمة تفتح اللي بعدها.',
-          theme: 'crimson',
-          placeholderBadge: false,
-          videoUrl: ''
-        },
-        {
-          id: '04',
           clientTag: 'Coach Ebtsam',
           category: 'مدربين · Coaching',
           title: 'Coach Ebtsam',
@@ -484,7 +468,7 @@
           videoUrl: 'https://youtube.com/shorts/kwWq1Y-nH9Y'
         },
         {
-          id: '05',
+          id: '04',
           clientTag: 'Golden House',
           category: 'UGC · Content',
           title: 'UGC Golden House',
@@ -494,7 +478,7 @@
           videoUrl: 'https://youtube.com/shorts/WuxrbEcpwtE'
         },
         {
-          id: '06',
+          id: '05',
           clientTag: 'اللبن التركي',
           category: 'UGC · Content',
           title: 'UGC اللبن التركي',
@@ -504,8 +488,8 @@
           videoUrl: 'https://youtube.com/shorts/mVJVCgS2yFY'
         },
         {
-          id: '07',
-          clientTag: 'Max Store',
+          id: '06',
+          clientTag: 'محلات',
           category: 'محلات · Store',
           title: 'Max Store',
           desc: 'فيديو قصير لمحل، بنفس روح الكاميرا والأكشن.',
@@ -514,9 +498,9 @@
           videoUrl: 'https://youtube.com/shorts/uKaCjj9HfkI'
         },
         {
-          id: '08',
-          clientTag: 'Mini Me',
-          category: 'برند · Mini Me',
+          id: '07',
+          clientTag: 'تصوير منتجات',
+          category: 'تصوير منتجات · Product Photography',
           title: 'Brand Mini Me',
           desc: 'فيديو برند Mini Me.',
           theme: 'teal',
@@ -524,14 +508,34 @@
           videoUrl: 'https://youtube.com/shorts/N42KapI-7Bs'
         },
         {
-          id: '09',
-          clientTag: 'Mini Me',
-          category: 'برند · Mini Me',
+          id: '08',
+          clientTag: 'تصوير منتجات',
+          category: 'تصوير منتجات · Product Photography',
           title: 'Brand Mini Me 2',
           desc: 'فيديو برند Mini Me.',
           theme: 'teal',
           placeholderBadge: false,
           videoUrl: 'https://youtube.com/shorts/fUQswazBbx4'
+        },
+        {
+          id: '09',
+          clientTag: 'محلات',
+          category: 'محلات · Store',
+          title: 'Shop 02',
+          desc: 'فيديو برند لمحل.',
+          theme: 'crimson',
+          placeholderBadge: false,
+          videoUrl: 'https://youtube.com/shorts/DpOIR1bTku4'
+        },
+        {
+          id: '10',
+          clientTag: 'محلات',
+          category: 'محلات · Shop',
+          title: 'براند ع الصعيد',
+          desc: 'فيديو براند ع الصعيد.',
+          theme: 'teal',
+          placeholderBadge: false,
+          videoUrl: 'https://youtube.com/shorts/Dl2ewpDYPmo'
         }
       ]
     };
@@ -569,6 +573,7 @@
       if (project.coverUrl) list.push(project.coverUrl);
       const m = (project.videoUrl || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (m) {
+        list.push('https://i.ytimg.com/vi/' + m[1] + '/oardefault.jpg');
         list.push('https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg');
         list.push('https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg');
       }
@@ -595,8 +600,8 @@
 
         card.innerHTML = `
           <!-- Top Gradient Video Thumbnail Box -->
-          <div class="relative aspect-[16/11] ${glowClass} flex items-center justify-center p-4 overflow-hidden">
-            ${(() => { const c = coverCandidates(project); return c.length ? `<img src="${c[0]}" data-rest="${c.slice(1).join('|')}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="nextCover(this)" class="absolute inset-0 w-full h-full object-cover" /><div class="absolute inset-0 bg-black/35"></div>` : ''; })()}
+          <div style="aspect-ratio:4/5" class="relative ${glowClass} flex items-center justify-center p-4 overflow-hidden">
+            ${(() => { const c = coverCandidates(project); return c.length ? `<img src="${c[0]}" data-rest="${c.slice(1).join('|')}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="nextCover(this)" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center" /><div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.25) 60%,rgba(0,0,0,0))"></div>` : ''; })()}
             <!-- Top-Left Number Tag -->
             <span class="absolute top-3 left-3 font-en text-[11px] font-bold text-white/75 bg-black/25 px-2 py-0.5 rounded-md">
               ${project.id}
