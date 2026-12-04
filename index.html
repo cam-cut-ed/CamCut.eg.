@@ -1,812 +1,1195 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cam Cut — كاميرا وقص. وفكرتك علينا.</title>
-  <!-- Google Fonts: Cairo & IBM Plex Sans Arabic + Inter for English -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bgBase: '#110d0e',
-            bgDeep: '#0a0708',
-            cardSurface: '#181314',
-            cardBorder: '#2a2224',
-            cream: '#f5f0eb',
-            mutedText: '#9c9193',
-            crimsonDark: '#6b121e',
-            crimsonBright: '#991b2b',
-            tealDark: '#0f4c45',
-            tealBright: '#16695f',
-          },
-          fontFamily: {
-            sans: ['Cairo', 'Inter', 'sans-serif'],
-            en: ['Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <title>Cam Cut — كاميرا وقص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-main: #0c0607;
+      --bg-surface: #150b0d;
+      --bg-card: #1b0e11;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f6f1f2;
+      --text-muted: #b4a4a8;
+      --accent-red: #8f1424;
+      --accent-red-bright: #c41e34;
+      --accent-teal: #155c52;
+      --accent-teal-bright: #1f8a7b;
+      --rec-red: #ff3b30;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #110d0e;
-      color: #f5f0eb;
-      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    /* Top Hero Diagonal Crimson Split Banner */
-    .hero-top-banner {
-      background: linear-gradient(156deg, #4a0d16 0%, #2a080d 48%, #14090b 48.3%, #110d0e 100%);
+    .en-font {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
-    /* Card Glow Gradients matching the mockup */
-    .card-glow-crimson {
-      background: radial-gradient(circle at 25% 20%, rgba(136, 22, 38, 0.72) 0%, rgba(45, 11, 17, 0.55) 55%, #161112 100%);
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .card-glow-teal {
-      background: radial-gradient(circle at 25% 20%, rgba(19, 92, 83, 0.72) 0%, rgba(14, 42, 40, 0.55) 55%, #161112 100%);
+    /* Top Brand Banner */
+    .top-banner {
+      position: relative;
+      padding: 28px 20px 44px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(196, 30, 52, 0.55) 0%, rgba(110, 14, 27, 0.35) 42%, rgba(12, 6, 7, 0) 75%),
+        linear-gradient(180deg, #580b15 0%, #1d080c 68%, var(--bg-main) 100%);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    /* Subtle pulse for REC indicator */
-    @keyframes recPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.88); }
-    }
-    .rec-dot {
-      animation: recPulse 1.4s infinite ease-in-out;
+    .brand-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
     }
 
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
+    .brand-mark-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 0.86;
     }
-    ::-webkit-scrollbar-track {
-      background: #110d0e;
+
+    .brand-mark-c {
+      font-size: 66px;
+      letter-spacing: -4px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #2f2527;
+
+    .brand-mark-stack {
+      display: flex;
+      flex-direction: column;
+      font-size: 27px;
+      letter-spacing: 0.5px;
+      text-align: left;
+    }
+
+    .brand-mark-ut {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 0.9;
+      color: #ffffff;
+      margin-top: -2px;
+      margin-right: -18px;
+    }
+
+    /* Header Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #171113;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d7cccf;
+      font-size: 12px;
+      padding: 6px 14px;
       border-radius: 999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #5a1520;
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2fd15b;
+      box-shadow: 0 0 8px #2fd15b;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #171113;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-chip-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0c0607;
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 28px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      text-align: right;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      color: #9e8f93;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 470px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0c0607;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: #f3ecee;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Camera Viewfinder Box */
+    .viewfinder {
+      position: relative;
+      background: #050404;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(255, 255, 255, 0.32);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .vf-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+    .vf-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+    .vf-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+    .vf-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+    .rec-badge {
+      position: absolute;
+      top: 16px;
+      left: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #e6dfe1;
+    }
+
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rec-red);
+      animation: pulseRec 1.4s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .vf-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    .vf-logo-top {
+      display: flex;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      line-height: 0.85;
+    }
+
+    .vf-c {
+      font-size: 86px;
+      color: var(--accent-teal-bright);
+      letter-spacing: -4px;
+    }
+
+    .vf-am {
+      display: flex;
+      flex-direction: column;
+      font-size: 36px;
+      color: #ffffff;
+      margin-right: -4px;
+    }
+
+    .vf-ut {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 0.9;
+      color: #ffffff;
+      margin-top: -2px;
+      margin-right: -24px;
+    }
+
+    .timecode {
+      position: absolute;
+      bottom: 14px;
+      right: 22px;
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #8f8286;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 12px 0 28px;
+    }
+
+    .stat-card {
+      background: #140b0d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Clients Strip */
+    .clients-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0 34px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .clients-title {
+      font-size: 12px;
+      color: #8e7e82;
+      white-space: nowrap;
+    }
+
+    .clients-list {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .client-pill {
+      background: none;
+      border: none;
+      color: #7d6e72;
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .client-pill:hover,
+    .client-pill.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      color: #8f7f83;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-heading {
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    /* Work Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .work-card {
+      background: #140b0d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .thumb-box {
+      position: relative;
+      height: 165px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .thumb-red {
+      background: linear-gradient(135deg, #2b090e 0%, #7d1120 55%, #3b0910 100%);
+    }
+
+    .thumb-teal {
+      background: linear-gradient(135deg, #092420 0%, #11574d 55%, #092924 100%);
+    }
+
+    .thumb-index {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(12, 8, 9, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .work-card:hover .play-btn {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .play-triangle {
+      width: 0;
+      height: 0;
+      margin-right: -2px;
+      border-style: solid;
+      border-width: 7px 0 7px 12px;
+      border-color: transparent transparent transparent #ffffff;
+    }
+
+    .soon-chip {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 7, 8, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #d6c9cc;
+      font-size: 10px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .work-body {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .work-meta {
+      font-size: 11px;
+      color: #8f7e82;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .work-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .work-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      background: #140b0d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .service-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8d7c80;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .service-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .service-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8a797d;
+    }
+
+    .service-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .contact-title {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .contact-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 720px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #140b0d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 18px;
+      color: #f3ecee;
+      text-decoration: none;
+      font-size: 13px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .contact-row:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: #1b0e11;
+    }
+
+    .contact-val {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .contact-type {
+      font-size: 11px;
+      color: #8b7a7e;
+    }
+
+    .contact-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #77676b;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #6f6064;
+    }
+
+    /* Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 900;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      background: #160b0e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .video-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060405;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .video-stage iframe,
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .placeholder-player {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-crimsonBright selection:text-cream">
+<body>
 
-  <!-- ==================== 1. TOP BRAND BANNER ==================== -->
-  <header class="hero-top-banner relative w-full py-8 sm:py-11 flex items-center justify-center border-b border-white/[0.04]">
-    <!-- Interlocking CAM CUT Brand Mark SVG -->
-    <div class="select-none transform hover:scale-[1.02] transition-transform duration-300" aria-label="CAM CUT">
-      <svg width="210" height="72" viewBox="0 0 260 88" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-40 sm:w-52 h-auto">
-        <!-- Bold C -->
-        <path d="M54.5 12C30.4 12 13 28.1 13 48.5C13 68.9 30.4 85 54.5 85C71.1 85 84.4 77.7 90.2 66.2L72.6 58.1C69.3 64.5 62.8 68.1 54.5 68.1C41.3 68.1 32.6 59.8 32.6 48.5C32.6 37.2 41.3 28.9 54.5 28.9C62.8 28.9 69.3 32.5 72.6 38.9L90.2 30.8C84.4 19.3 71.1 12 54.5 12Z" fill="#F5F0EB"/>
-        <!-- AM (Top Row) -->
-        <path d="M97.4 45L110.2 12H127.6L140.4 45H124.5L122.4 39.1H115.4L113.3 45H97.4ZM118.9 24.4L116.7 31.4H121.1L118.9 24.4Z" fill="#F5F0EB"/>
-        <path d="M144.2 45V12H161.2L166.9 27.6L172.6 12H189.6V45H175.8V26.4L169.3 45H164.5L158 26.4V45H144.2Z" fill="#F5F0EB"/>
-        <!-- UT (Bottom Row) -->
-        <path d="M98.5 51H114.3V69.1C114.3 73.1 116.5 75.2 120.2 75.2C123.9 75.2 126.1 73.1 126.1 69.1V51H141.9V69.5C141.9 80.5 133.4 86.5 120.2 86.5C107 86.5 98.5 80.5 98.5 69.5V51Z" fill="#F5F0EB"/>
-        <path d="M147.8 51H189.6V63.4H176.6V85H160.8V63.4H147.8V51Z" fill="#F5F0EB"/>
-      </svg>
-    </div>
-  </header>
+  <!--
+  ==========================================================================
+  دليل التعديل السريع لكود CAM CUT (خاص بك فقط — لن يظهر للزوار):
+  1. لتغيير الأرقام وبيانات التواصل: عدّل كائن AGENCY_DATA بالأسفل.
+  2. لإضافة أو تعديل الفيديوهات: عدّل مصفوفة PORTFOLIO_ITEMS بالأسفل.
+     - يدعم روابط YouTube (العادية أو shorts أو youtu.be)
+     - يدعم روابط Google Drive (ضع رابط المشاركة العادي وسيتم تحويله تلقائياً)
+     - يدعم ملفات الفيديو المباشرة مثل: "videos/reel1.mp4"
+     - لو تركت videoUrl فارغاً "" سيظهر كارت "صورة مؤقتة" كما في التصميم.
+  ==========================================================================
+  -->
 
-  <!-- ==================== 2. STICKY MINIMAL NAVBAR ==================== -->
-  <nav class="sticky top-0 z-40 bg-[#110d0e]/90 backdrop-blur-md border-b border-white/[0.05]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <!-- Right side in RTL: Brand Name & Icon -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <span class="w-6 h-6 rounded-lg bg-tealDark/80 border border-tealBright/40 flex items-center justify-center text-cream font-en font-black text-xs group-hover:scale-105 transition">
-          C
-        </span>
-        <span class="font-en font-bold text-sm tracking-tight text-cream">Cam Cut</span>
-      </a>
-
-      <!-- Left side in RTL: Availability Status Badge & Quick Edit -->
-      <div class="flex items-center gap-2">
-        <button onclick="openEditModal()" title="تخصيص بيانات الموقع" class="text-[11px] text-mutedText hover:text-cream bg-[#181314] hover:bg-[#231b1d] border border-cardBorder px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-          <span class="hidden sm:inline">تعديل البيانات</span>
-        </button>
-
-        <a href="#contact" class="inline-flex items-center gap-2 bg-[#181314] hover:bg-[#20191b] border border-cardBorder px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs text-mutedText hover:text-cream transition">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>مفتوحين لشغل جديد</span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ==================== MAIN CONTAINER ==================== -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-16 space-y-14 sm:space-y-20">
-
-    <!-- ==================== 3. HERO SECTION ==================== -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <!-- Right Column (Text in RTL) -->
-      <div class="lg:col-span-6 space-y-5 text-right">
-        <p class="font-en text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-mutedText uppercase">
-          CAM CUT - MEDIA AGENCY
-        </p>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black leading-[1.15] tracking-tight text-cream">
-          كاميرا وقص.<br />
-          وفكرتك علينا.
-        </h1>
-
-        <p class="text-sm sm:text-base text-mutedText leading-relaxed max-w-md">
-          بنصور ونمنتج فيديوهات لمحلات وبراندات ودكاترة.. فيديو الناس تفتكره من أول لقطة.
-        </p>
-
-        <!-- Action Buttons -->
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="#contact" class="px-6 py-3 rounded-full bg-cream text-[#110d0e] font-bold text-xs sm:text-sm hover:bg-white transition shadow-lg shadow-black/40 active:scale-95">
-            ابعتلنا فكرتك
-          </a>
-          <a href="#work" class="px-6 py-3 rounded-full bg-transparent border border-cardBorder hover:border-cream/40 text-cream font-semibold text-xs sm:text-sm transition active:scale-95">
-            شوف الشغل
-          </a>
-        </div>
-      </div>
-
-      <!-- Left Column (Camera Monitor Frame) -->
-      <div class="lg:col-span-6">
-        <div onclick="openVideoModal(0)" class="cursor-pointer group relative w-full aspect-[16/10] bg-[#070606] rounded-2xl border border-cardBorder/80 shadow-2xl overflow-hidden flex items-center justify-center p-6">
-          <!-- Subtle screen scanline / vignette -->
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(0,0,0,0.75)_100%)] pointer-events-none"></div>
-
-          <!-- Top-Left REC Indicator -->
-          <div class="absolute top-4 left-4 flex items-center gap-2 font-en text-[11px] font-bold tracking-wider text-cream/90">
-            <span class="w-2 h-2 rounded-full bg-red-500 rec-dot"></span>
-            <span>REC</span>
-          </div>
-
-          <!-- Top-Right Viewfinder Corner Marks -->
-          <div class="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-white/20"></div>
-          <div class="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-white/20"></div>
-
-          <!-- Center Large Stylized CAM CUT Graphic (with Teal C) -->
-          <div class="relative z-10 transform group-hover:scale-105 transition-transform duration-500">
-            <svg width="260" height="90" viewBox="0 0 260 88" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-48 sm:w-64 h-auto">
-              <!-- Teal C -->
-              <path d="M54.5 12C30.4 12 13 28.1 13 48.5C13 68.9 30.4 85 54.5 85C71.1 85 84.4 77.7 90.2 66.2L72.6 58.1C69.3 64.5 62.8 68.1 54.5 68.1C41.3 68.1 32.6 59.8 32.6 48.5C32.6 37.2 41.3 28.9 54.5 28.9C62.8 28.9 69.3 32.5 72.6 38.9L90.2 30.8C84.4 19.3 71.1 12 54.5 12Z" fill="#134e4a"/>
-              <!-- Cream AM -->
-              <path d="M97.4 45L110.2 12H127.6L140.4 45H124.5L122.4 39.1H115.4L113.3 45H97.4ZM118.9 24.4L116.7 31.4H121.1L118.9 24.4Z" fill="#F5F0EB"/>
-              <path d="M144.2 45V12H161.2L166.9 27.6L172.6 12H189.6V45H175.8V26.4L169.3 45H164.5L158 26.4V45H144.2Z" fill="#F5F0EB"/>
-              <!-- Cream UT -->
-              <path d="M98.5 51H114.3V69.1C114.3 73.1 116.5 75.2 120.2 75.2C123.9 75.2 126.1 73.1 126.1 69.1V51H141.9V69.5C141.9 80.5 133.4 86.5 120.2 86.5C107 86.5 98.5 80.5 98.5 69.5V51Z" fill="#F5F0EB"/>
-              <path d="M147.8 51H189.6V63.4H176.6V85H160.8V63.4H147.8V51Z" fill="#F5F0EB"/>
-            </svg>
-          </div>
-
-          <!-- Hover Play Hint -->
-          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-20">
-            <span class="px-4 py-2 rounded-full bg-cream/95 text-[#110d0e] font-bold text-xs flex items-center gap-2 shadow-lg">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>شغّل الشو ريل</span>
-            </span>
-          </div>
-
-          <!-- Bottom-Right Live Timecode -->
-          <div id="liveTimecode" class="absolute bottom-4 right-4 font-en text-[11px] font-medium tracking-widest text-mutedText">
-            00:00:23:08
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. STATS BAR (3 CARDS) ==================== -->
-    <section aria-label="إحصائيات الشركة" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <!-- Stat 1: Projects Delivered -->
-      <div class="bg-cardSurface border border-cardBorder rounded-2xl py-6 px-5 text-center hover:border-white/15 transition">
-        <div id="statProjectsVal" class="font-en text-2xl sm:text-3xl font-extrabold text-cream tracking-tight">00+</div>
-        <div class="text-xs text-mutedText mt-1.5">مشروع اتسلم</div>
-      </div>
-
-      <!-- Stat 2: Clients -->
-      <div class="bg-cardSurface border border-cardBorder rounded-2xl py-6 px-5 text-center hover:border-white/15 transition">
-        <div id="statClientsVal" class="font-en text-2xl sm:text-3xl font-extrabold text-cream tracking-tight">00</div>
-        <div class="text-xs text-mutedText mt-1.5">عميل</div>
-      </div>
-
-      <!-- Stat 3: Views -->
-      <div class="bg-cardSurface border border-cardBorder rounded-2xl py-6 px-5 text-center hover:border-white/15 transition">
-        <div id="statViewsVal" class="font-en text-2xl sm:text-3xl font-extrabold text-cream tracking-tight">00K</div>
-        <div class="text-xs text-mutedText mt-1.5">مشاهدة</div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. CLIENTS STRIP ("اشتغلنا مع") ==================== -->
-    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-y border-white/[0.04]">
-      <span class="text-xs sm:text-sm font-semibold text-mutedText shrink-0">اشتغلنا مع</span>
-
-      <div id="clientTagsContainer" class="flex flex-wrap items-center gap-2 sm:justify-end">
-        <button onclick="filterWork('ALL', this)" class="client-pill active-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cream text-[#110d0e] border border-cream transition">
-          الكل
-        </button>
-        <button onclick="filterWork('GEGE', this)" class="client-pill font-en px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          GEGE
-        </button>
-        <button onclick="filterWork('Shoukry Elite', this)" class="client-pill font-en px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          Shoukry Elite
-        </button>
-        <button onclick="filterWork('عيادة أسنان', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          عيادة أسنان
-        </button>
-        <button onclick="filterWork('اسم عميل', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          اسم عميل
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 6. SELECTED WORK SECTION ("شغل بيتشاف.") ==================== -->
-    <section id="work" class="space-y-6 scroll-mt-20">
-      <!-- Section Header -->
-      <div class="space-y-1.5">
-        <p class="text-[11px] sm:text-xs text-mutedText font-medium">
-          <span class="font-en">Selected work</span> · أعمال مختارة
-        </p>
-        <h2 class="text-3xl sm:text-4xl font-black text-cream tracking-tight">
-          شغل بيتشاف.
-        </h2>
-      </div>
-
-      <!-- 3x2 Portfolio Grid -->
-      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Cards injected dynamically via JavaScript so they can be filtered & customized -->
-      </div>
-    </section>
-
-    <!-- ==================== 7. SERVICES SECTION ("من الفكرة للتسليم.") ==================== -->
-    <section id="services" class="space-y-8 pt-4 scroll-mt-20">
-      <!-- Section Header -->
-      <div class="space-y-1.5">
-        <p class="text-[11px] sm:text-xs text-mutedText font-medium">
-          <span class="font-en">Services</span> · الخدمات
-        </p>
-        <h2 class="text-3xl sm:text-4xl font-black text-cream tracking-tight">
-          من الفكرة للتسليم.
-        </h2>
-      </div>
-
-      <!-- 2x2 Minimal Divider Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2 border-t border-cardBorder/80">
-        <!-- Service 01 -->
-        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
-          <span class="font-en text-[11px] font-bold text-mutedText mb-2">01</span>
-          <div class="flex items-baseline gap-2.5 mb-2">
-            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">تصوير</h3>
-            <span class="font-en text-xs text-mutedText">Filming</span>
-          </div>
-          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
-            محلات، أطباء، براندات. على قدر الكاميرا، إضاءة وكادر وإخراج.
-          </p>
-        </div>
-
-        <!-- Service 02 -->
-        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
-          <span class="font-en text-[11px] font-bold text-mutedText mb-2">02</span>
-          <div class="flex items-baseline gap-2.5 mb-2">
-            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">مونتاج</h3>
-            <span class="font-en text-xs text-mutedText">Editing</span>
-          </div>
-          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
-            قص، إيقاع، الريلز، صوت، ترجمة وكولور.
-          </p>
-        </div>
-
-        <!-- Service 03 -->
-        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
-          <span class="font-en text-[11px] font-bold text-mutedText mb-2">03</span>
-          <div class="flex items-baseline gap-2.5 mb-2">
-            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">موشن جرافيك</h3>
-            <span class="font-en text-xs text-mutedText">Motion graphics</span>
-          </div>
-          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
-            عناصر تشرح الكلام: أرقام، أسهم، كلمات متزامنة.
-          </p>
-        </div>
-
-        <!-- Service 04 -->
-        <div class="py-6 border-b border-cardBorder/80 flex flex-col justify-between group">
-          <span class="font-en text-[11px] font-bold text-mutedText mb-2">04</span>
-          <div class="flex items-baseline gap-2.5 mb-2">
-            <h3 class="text-lg sm:text-xl font-bold text-cream group-hover:text-white transition">محتوى UGC</h3>
-            <span class="font-en text-xs text-mutedText">UGC & Reels</span>
-          </div>
-          <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
-            فيديوهات بتبان حقيقية وتشد الانتباه.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 8. CONTACT / CTA SECTION ==================== -->
-    <section id="contact" class="space-y-6 pt-6 scroll-mt-20">
-      <div class="space-y-2">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-cream leading-tight">
-          عندك فكرة؟<br />
-          ابعتهالنا.
-        </h2>
-        <p class="text-xs sm:text-sm text-mutedText">
-          بس مقلتلناش الشركة اسمها إيه؟ اسمها <span class="font-en text-cream/90 font-semibold">Cam Cut</span>.
-        </p>
-      </div>
-
-      <!-- Two Full-Width Action Bars -->
-      <div class="space-y-3 pt-2">
-        <!-- WhatsApp Bar (Teal Accent) -->
-        <a id="whatsappLink" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer"
-           class="group w-full flex items-center justify-between px-5 py-4 rounded-xl bg-gradient-to-l from-[#132927] to-[#111e1d] border border-tealBright/40 hover:border-tealBright transition shadow-md">
-          <span class="text-xs sm:text-sm font-bold text-cream flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            واتساب
-          </span>
-          <span id="whatsappDisplay" dir="ltr" class="font-en text-xs sm:text-sm font-bold text-cream group-hover:translate-x-1 transition-transform">
-            +20 1XX XXX XXXX
-          </span>
-        </a>
-
-        <!-- Instagram Bar (Dark Neutral Accent) -->
-        <a id="instagramLink" href="https://instagram.com/camcut" target="_blank" rel="noopener noreferrer"
-           class="group w-full flex items-center justify-between px-5 py-4 rounded-xl bg-cardSurface hover:bg-[#1f191b] border border-cardBorder hover:border-white/20 transition">
-          <span class="text-xs sm:text-sm font-bold text-mutedText group-hover:text-cream transition">
-            انستجرام
-          </span>
-          <span id="instagramDisplay" dir="ltr" class="font-en text-xs sm:text-sm font-bold text-cream group-hover:translate-x-1 transition-transform">
-            @camcut
-          </span>
-        </a>
-      </div>
-
-      <p class="text-[11px] text-mutedText/70">
-        الأرقام والعناوين مؤقتة لحد ما تبعتلي بياناتك الحقيقية — تقدر تعدلها فوراً من زر "تعديل البيانات" فوق.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-white/[0.04] py-8 text-center">
-    <p class="font-en text-xs text-mutedText">
-      Cam Cut © 2026
-    </p>
-  </footer>
-
-  <!-- ==================== VIDEO LIGHTBOX MODAL ==================== -->
-  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="relative w-full max-w-3xl bg-[#181314] border border-cardBorder rounded-2xl overflow-hidden shadow-2xl">
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-cardBorder">
-        <div>
-          <span id="modalCategory" class="text-[11px] text-mutedText block"></span>
-          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-cream"></h3>
-        </div>
-        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-cream transition">
-          ✕
-        </button>
-      </div>
-
-      <!-- Video Viewport -->
-      <div id="modalPlayerContainer" class="relative w-full aspect-video bg-black flex items-center justify-center">
-        <!-- Injected dynamically -->
-      </div>
-
-      <!-- Modal Footer & Quick Link Setter -->
-      <div class="p-4 sm:px-5 bg-[#130f10] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p id="modalDesc" class="text-xs text-mutedText"></p>
-        <div class="flex items-center gap-2">
-          <input id="quickVideoUrlInput" type="url" placeholder="الصق رابط فيديو YouTube أو MP4 هنا..."
-                 class="bg-[#1c1618] border border-cardBorder rounded-lg px-3 py-1.5 text-xs text-cream placeholder:text-mutedText/60 focus:outline-none focus:border-cream/40 w-56 sm:w-64" />
-          <button onclick="saveQuickVideoUrl()" class="px-3.5 py-1.5 rounded-lg bg-cream text-[#110d0e] font-bold text-xs hover:bg-white transition shrink-0">
-            حفظ الرابط
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== CUSTOMIZE DATA MODAL ==================== -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
-    <div class="relative w-full max-w-xl bg-[#181314] border border-cardBorder rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xl my-8">
-      <div class="flex items-center justify-between border-b border-cardBorder pb-3">
-        <h3 class="text-lg font-bold text-cream">تخصيص بيانات بورتفوليو Cam Cut</h3>
-        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-cream">✕</button>
-      </div>
-
-      <div class="space-y-4 text-right">
-        <!-- Stats Inputs -->
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block text-[11px] text-mutedText mb-1">مشروع اتسلم</label>
-            <input id="editProjects" type="text" class="w-full bg-[#110d0e] border border-cardBorder rounded-lg px-3 py-2 text-xs text-cream font-en" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-mutedText mb-1">عدد العملاء</label>
-            <input id="editClients" type="text" class="w-full bg-[#110d0e] border border-cardBorder rounded-lg px-3 py-2 text-xs text-cream font-en" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-mutedText mb-1">المشاهدات</label>
-            <input id="editViews" type="text" class="w-full bg-[#110d0e] border border-cardBorder rounded-lg px-3 py-2 text-xs text-cream font-en" />
-          </div>
-        </div>
-
-        <!-- Contact Inputs -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] text-mutedText mb-1">رقم الواتساب</label>
-            <input id="editWhatsapp" type="text" dir="ltr" class="w-full bg-[#110d0e] border border-cardBorder rounded-lg px-3 py-2 text-xs text-cream font-en" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-mutedText mb-1">حساب انستجرام</label>
-            <input id="editInstagram" type="text" dir="ltr" class="w-full bg-[#110d0e] border border-cardBorder rounded-lg px-3 py-2 text-xs text-cream font-en" />
-          </div>
-        </div>
-
-        <p class="text-[11px] text-mutedText">
-          * يتم حفظ تعديلاتك تلقائياً في المتصفح. لتغيير فيديو أي مشروع، اضغط على كارت الفيديو والصق رابطه مباشرة.
-        </p>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-cardBorder">
-        <button onclick="resetPortfolioData()" class="px-4 py-2 rounded-lg text-xs text-mutedText hover:text-cream transition">
-          إعادة ضبط الافتراضي
-        </button>
-        <button onclick="saveEditModal()" class="px-5 py-2 rounded-lg bg-cream text-[#110d0e] font-bold text-xs hover:bg-white transition">
-          حفظ التغييرات
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Default Portfolio State matching the user's mockup exactly
-    const defaultData = {
+    const AGENCY_DATA = {
+      statusText: "مفتوحين لشغل جديد",
+      brandName: "Cam Cut",
       stats: {
-        projects: '00+',
-        clients: '00',
-        views: '00K'
+        views: "00K",
+        clients: "00",
+        projects: "00+"
       },
-      contact: {
-        whatsapp: '+20 1XX XXX XXXX',
-        instagram: '@camcut'
-      },
-      projects: [
-        {
-          id: '01',
-          clientTag: 'GEGE',
-          category: 'محلات · Event reel',
-          title: 'GEGE',
-          desc: 'ريل فعالية داخل المحل: طبل، سكيتن، هدايا وزحمة.',
-          theme: 'crimson',
-          placeholderBadge: false,
-          videoUrl: ''
-        },
-        {
-          id: '02',
-          clientTag: 'Shoukry Elite',
-          category: 'سيارات · Showroom',
-          title: 'Shoukry Elite',
-          desc: 'لقطات سينمائية للونش داخل المعرض.',
-          theme: 'teal',
-          placeholderBadge: false,
-          videoUrl: ''
-        },
-        {
-          id: '03',
-          clientTag: 'عيادة أسنان',
-          category: 'أطباء · Medical',
-          title: 'ريل الدكتور',
-          desc: 'فيديو طبي كبير بنفس روح الكاميرا والأكشن.',
-          theme: 'crimson',
-          placeholderBadge: false,
-          videoUrl: ''
-        },
-        {
-          id: '04',
-          clientTag: 'GEGE',
-          category: 'إعلان · Brand',
-          title: 'إعلان Cam Cut',
-          desc: '٣٢ ثانية، لقطات متسلسلة بكلمة تفتح اللي بعدها.',
-          theme: 'crimson',
-          placeholderBadge: false,
-          videoUrl: ''
-        },
-        {
-          id: '05',
-          clientTag: 'اسم عميل',
-          category: 'مكان المشروع الجاي',
-          title: 'اسم العميل',
-          desc: 'نص قصير عن الشغل. يتبدل بعد ما تبعت الفيديو.',
-          theme: 'teal',
-          placeholderBadge: true,
-          videoUrl: ''
-        },
-        {
-          id: '06',
-          clientTag: 'اسم عميل',
-          category: 'مكان المشروع الجاي',
-          title: 'اسم العميل',
-          desc: 'نص قصير عن الشغل. يتبدل بعد ما تبعت الفيديو.',
-          theme: 'teal',
-          placeholderBadge: true,
-          videoUrl: ''
-        }
-      ]
+      clients: [
+        "GEGE",
+        "Shoukry Elite",
+        "عيادة أسنان",
+        "اسم عميل",
+        "اسم عميل"
+      ],
+      whatsappDisplay: "+20 1XX XXX XXXX",
+      whatsappLink: "https://wa.me/201000000000",
+      instagramDisplay: "@camcut",
+      instagramLink: "https://instagram.com/camcut"
     };
 
-    // Load saved data from localStorage or fallback to defaultData
-    let appData = JSON.parse(localStorage.getItem('camCutPortfolioData')) || JSON.parse(JSON.stringify(defaultData));
-    let currentFilter = 'ALL';
-    let activeProjectIndex = 0;
+    const PORTFOLIO_ITEMS = [
+      {
+        id: "01",
+        client: "GEGE",
+        categoryAr: "حفلات",
+        categoryEn: "Event reel",
+        title: "GEGE",
+        desc: "ريل حفلة داخل المحل: قبل، ستيج، هدايا وفرصة.",
+        theme: "red",
+        soon: false,
+        videoUrl: ""
+      },
+      {
+        id: "02",
+        client: "Shoukry Elite",
+        categoryAr: "سيارات",
+        categoryEn: "Showroom",
+        title: "Shoukry Elite",
+        desc: "لقطات سينمائية لوتس داخل المعرض.",
+        theme: "teal",
+        soon: false,
+        videoUrl: ""
+      },
+      {
+        id: "03",
+        client: "عيادة أسنان",
+        categoryAr: "أطباء",
+        categoryEn: "Medical",
+        title: "ريل الدكتور",
+        desc: "فيديو طبي قصير بنفس روح الكاميرا والقص.",
+        theme: "red",
+        soon: false,
+        videoUrl: ""
+      },
+      {
+        id: "04",
+        client: "اسم عميل",
+        categoryAr: "إعلان",
+        categoryEn: "Brand",
+        title: "إعلان Cam Cut",
+        desc: "٣٣ ثانية لقطات متماسكة بكلمة تفتح اللي بعدها.",
+        theme: "teal",
+        soon: false,
+        videoUrl: ""
+      },
+      {
+        id: "05",
+        client: "اسم عميل",
+        categoryAr: "مكان المشروع الجاي",
+        categoryEn: "",
+        title: "اسم العميل",
+        desc: "نص قصير عن الشغل يتبدل بعد ما تبعت الفيديو.",
+        theme: "red",
+        soon: true,
+        videoUrl: ""
+      },
+      {
+        id: "06",
+        client: "اسم عميل",
+        categoryAr: "مكان المشروع الجاي",
+        categoryEn: "",
+        title: "اسم العميل",
+        desc: "نص قصير عن الشغل يتبدل بعد ما تبعت الفيديو.",
+        theme: "teal",
+        soon: true,
+        videoUrl: ""
+      }
+    ];
+  </script>
 
-    function saveDataToStorage() {
-      localStorage.setItem('camCutPortfolioData', JSON.stringify(appData));
+  <div class="top-banner">
+    <div class="brand-mark" aria-label="Cam Cut">
+      <div class="brand-mark-row">
+        <span class="brand-mark-c">C</span>
+        <span class="brand-mark-stack">
+          <span>A</span>
+          <span>M</span>
+        </span>
+      </div>
+      <span class="brand-mark-ut">UT</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="statusText">مفتوحين لشغل جديد</span>
+      </div>
+
+      <a href="#contact" class="brand-chip">
+        <span class="brand-chip-badge">C</span>
+        <span id="brandChipName">Cam Cut</span>
+      </a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-eyebrow en-font">CAM CUT - MEDIA AGENCY</div>
+        <h1 class="hero-title">كاميرا وقص.<br />وفكرتك علينا.</h1>
+        <p class="hero-desc">
+          بنصور ونمنتج فيديوهات لمحلات وبراندات ودكاترة.. فيديو الناس تفتكره من أول لقطة.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">ابعتلنا فكرتك</a>
+          <a href="#work" class="btn-secondary">شوف الشغل</a>
+        </div>
+      </div>
+
+      <div class="viewfinder">
+        <span class="vf-corner vf-tl"></span>
+        <span class="vf-corner vf-tr"></span>
+        <span class="vf-corner vf-bl"></span>
+        <span class="vf-corner vf-br"></span>
+
+        <div class="rec-badge">
+          <span class="rec-dot"></span>
+          <span>REC</span>
+        </div>
+
+        <div class="vf-logo">
+          <div class="vf-logo-top">
+            <span class="vf-c">C</span>
+            <span class="vf-am">
+              <span>A</span>
+              <span>M</span>
+            </span>
+          </div>
+          <span class="vf-ut">UT</span>
+        </div>
+
+        <div class="timecode" id="liveTimecode">00:00:23:08</div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="الإحصائيات">
+      <div class="stat-card">
+        <div class="stat-num" id="statViews">00K</div>
+        <div class="stat-label">مشاهدة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statClients">00</div>
+        <div class="stat-label">عميل</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statProjects">00+</div>
+        <div class="stat-label">مشروع منجز</div>
+      </div>
+    </section>
+
+    <section class="clients-bar" aria-label="اشتغلنا مع">
+      <span class="clients-title">اشتغلنا مع</span>
+      <div class="clients-list" id="clientsList"></div>
+    </section>
+
+    <section class="section" id="work">
+      <span class="section-tag en-font">Selected work - أعمال مختارة</span>
+      <h2 class="section-heading">شغل بيتشاف.</h2>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <section class="section" id="services">
+      <span class="section-tag en-font">Services - الخدمات</span>
+      <h2 class="section-heading">من الفكرة للتسليم.</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-num">01</span>
+          <h3 class="service-title">تصوير <span class="service-sub en-font">Filming</span></h3>
+          <p class="service-desc">محلات، أطباء، براندات.. على قدّم الكاميرا، إضاءة وكادر وإخراج.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">02</span>
+          <h3 class="service-title">مونتاج <span class="service-sub en-font">Editing</span></h3>
+          <p class="service-desc">قص، إيقاع، انتقال، صوت، ترجمة وكولر.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <h3 class="service-title">موشن جرافيك <span class="service-sub en-font">Motion graphics</span></h3>
+          <p class="service-desc">عناصر تشرح الكلام: أرقام، أسهم، كلمات متزامنة.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">04</span>
+          <h3 class="service-title">محتوى UGC <span class="service-sub en-font">UGC &amp; Reels</span></h3>
+          <p class="service-desc">فيديوهات بلسان حقيقية وتشد الانتباه.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-box" id="contact">
+      <h2 class="contact-title">عندك فكرة؟<br />ابعتهالنا.</h2>
+      <p class="contact-sub">بس متقلش الشركة اسمها إيه؟ اسمها Cam Cut.</p>
+
+      <div class="contact-list">
+        <a id="whatsappRow" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="contact-row">
+          <span class="contact-val" id="whatsappDisplay">+20 1XX XXX XXXX</span>
+          <span class="contact-type">واتساب</span>
+        </a>
+        <a id="instagramRow" href="https://instagram.com/camcut" target="_blank" rel="noopener noreferrer" class="contact-row">
+          <span class="contact-val en-font" id="instagramDisplay">@camcut</span>
+          <span class="contact-type">إنستجرام</span>
+        </a>
+      </div>
+
+      <p class="contact-note">
+        الأرقام والعناوين مؤقتة حتى ما تعطي بياناتك الحقيقية.
+      </p>
+    </section>
+  </div>
+
+  <footer>
+    Cam Cut ©
+  </footer>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">مشاهدة الفيديو</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-stage" id="videoStage"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeClientFilter = null;
+
+    function initAgencyInfo() {
+      document.getElementById("statusText").textContent = AGENCY_DATA.statusText;
+      document.getElementById("brandChipName").textContent = AGENCY_DATA.brandName;
+      document.getElementById("statViews").textContent = AGENCY_DATA.stats.views;
+      document.getElementById("statClients").textContent = AGENCY_DATA.stats.clients;
+      document.getElementById("statProjects").textContent = AGENCY_DATA.stats.projects;
+
+      document.getElementById("whatsappDisplay").textContent = AGENCY_DATA.whatsappDisplay;
+      document.getElementById("whatsappRow").href = AGENCY_DATA.whatsappLink;
+
+      document.getElementById("instagramDisplay").textContent = AGENCY_DATA.instagramDisplay;
+      document.getElementById("instagramRow").href = AGENCY_DATA.instagramLink;
     }
 
-    // Render Stats & Contact Info
-    function renderMeta() {
-      document.getElementById('statProjectsVal').textContent = appData.stats.projects;
-      document.getElementById('statClientsVal').textContent = appData.stats.clients;
-      document.getElementById('statViewsVal').textContent = appData.stats.views;
+    function renderClients() {
+      const listEl = document.getElementById("clientsList");
+      listEl.innerHTML = "";
 
-      document.getElementById('whatsappDisplay').textContent = appData.contact.whatsapp;
-      const cleanPhone = appData.contact.whatsapp.replace(/[^0-9]/g, '');
-      document.getElementById('whatsappLink').href = cleanPhone.length >= 10
-        ? `https://wa.me/${cleanPhone}`
-        : `https://wa.me/201000000000`;
-
-      document.getElementById('instagramDisplay').textContent = appData.contact.instagram;
-      const cleanIg = appData.contact.instagram.replace('@', '').trim();
-      document.getElementById('instagramLink').href = `https://instagram.com/${cleanIg || 'camcut'}`;
+      AGENCY_DATA.clients.forEach((name) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "client-pill" + (activeClientFilter === name ? " active" : "");
+        btn.textContent = name;
+        btn.addEventListener("click", () => {
+          activeClientFilter = activeClientFilter === name ? null : name;
+          renderClients();
+          renderWorkGrid();
+        });
+        listEl.appendChild(btn);
+      });
     }
 
-    // Render 3x2 Work Cards
-    function renderProjects() {
-      const grid = document.getElementById('projectsGrid');
-      grid.innerHTML = '';
+    function renderWorkGrid() {
+      const gridEl = document.getElementById("workGrid");
+      gridEl.innerHTML = "";
 
-      appData.projects.forEach((project, idx) => {
-        if (currentFilter !== 'ALL' && project.clientTag !== currentFilter) return;
+      const items = activeClientFilter
+        ? PORTFOLIO_ITEMS.filter((item) => item.client === activeClientFilter)
+        : PORTFOLIO_ITEMS;
 
-        const glowClass = project.theme === 'teal' ? 'card-glow-teal' : 'card-glow-crimson';
+      const listToShow = items.length ? items : PORTFOLIO_ITEMS;
 
-        const card = document.createElement('article');
-        card.onclick = () => openVideoModal(idx);
-        card.className = 'group cursor-pointer bg-cardSurface border border-cardBorder hover:border-white/25 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 shadow-lg';
+      listToShow.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "work-card";
+
+        const thumbClass = item.theme === "teal" ? "thumb-teal" : "thumb-red";
+        const metaText = item.categoryEn
+          ? `${item.categoryAr} · <span class="en-font">${item.categoryEn}</span>`
+          : item.categoryAr;
 
         card.innerHTML = `
-          <!-- Top Gradient Video Thumbnail Box -->
-          <div class="relative aspect-[16/11] ${glowClass} flex items-center justify-center p-4 overflow-hidden">
-            <!-- Top-Left Number Tag -->
-            <span class="absolute top-3 left-3 font-en text-[11px] font-bold text-white/75 bg-black/25 px-2 py-0.5 rounded-md">
-              ${project.id}
-            </span>
-
-            <!-- Optional Video Attached Indicator -->
-            ${project.videoUrl ? `
-              <span class="absolute top-3 right-3 text-[10px] font-bold text-emerald-300 bg-black/50 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                فيديو جاهز
-              </span>
-            ` : ''}
-
-            <!-- Center Circular Play Button -->
-            <div class="w-11 h-11 rounded-full bg-white/10 group-hover:bg-cream group-hover:text-[#110d0e] border border-white/25 flex items-center justify-center text-cream transition-all duration-300 group-hover:scale-110 shadow-md">
-              <svg class="w-4 h-4 fill-current translate-x-[1px]" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
+          <div class="thumb-box ${thumbClass}">
+            <span class="thumb-index">${item.id}</span>
+            <div class="play-btn" aria-hidden="true">
+              <span class="play-triangle"></span>
             </div>
-
-            <!-- Bottom-Left Placeholder Badge (Cards 05 & 06) -->
-            ${project.placeholderBadge ? `
-              <span class="absolute bottom-3 left-3 text-[10px] font-medium text-white/80 bg-black/45 border border-white/10 px-2.5 py-0.5 rounded-full">
-                صورة مؤقتة
-              </span>
-            ` : ''}
+            ${item.soon ? `<span class="soon-chip">صورة مؤقتة</span>` : ""}
           </div>
-
-          <!-- Card Text Details (Right-aligned RTL) -->
-          <div class="p-4 sm:p-5 text-right flex-1 flex flex-col justify-between space-y-1.5 bg-[#151011]">
-            <div>
-              <p class="text-[11px] text-mutedText font-medium">${project.category}</p>
-              <h3 class="text-base sm:text-lg font-extrabold text-cream mt-0.5 group-hover:text-white transition">
-                ${project.title}
-              </h3>
-            </div>
-            <p class="text-xs text-mutedText/90 leading-relaxed pt-1">
-              ${project.desc}
-            </p>
+          <div class="work-body">
+            <div class="work-meta">${metaText}</div>
+            <h3 class="work-title">${item.title}</h3>
+            <p class="work-desc">${item.desc}</p>
           </div>
         `;
 
-        grid.appendChild(card);
+        card.addEventListener("click", () => openVideoModal(item));
+        gridEl.appendChild(card);
       });
     }
 
-    // Filter Projects by Client Tag
-    function filterWork(tag, btnEl) {
-      currentFilter = tag;
-      document.querySelectorAll('.client-pill').forEach(btn => {
-        btn.classList.remove('bg-cream', 'text-[#110d0e]', 'border-cream');
-        btn.classList.add('bg-cardSurface', 'text-mutedText', 'border-cardBorder');
-      });
-      btnEl.classList.remove('bg-cardSurface', 'text-mutedText', 'border-cardBorder');
-      btnEl.classList.add('bg-cream', 'text-[#110d0e]', 'border-cream');
-      renderProjects();
-    }
+    function getEmbedElement(url, title) {
+      const trimmed = (url || "").trim();
+      if (!trimmed) {
+        return `
+          <div class="placeholder-player">
+            لم يتم ربط فيديو بهذا الكارت بعد.<br />
+            أضف رابط الفيديو داخل <strong>PORTFOLIO_ITEMS</strong> في الكود ليعمل مباشرة هنا.
+          </div>
+        `;
+      }
 
-    // Convert YouTube / Vimeo URLs to embeddable URLs
-    function parseEmbedUrl(url) {
-      if (!url) return null;
-      // YouTube standard or shorts
-      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      const ytMatch = trimmed.match(
+        /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+      );
       if (ytMatch && ytMatch[1]) {
-        return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1` };
+        const embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+        return `<iframe src="${embedUrl}" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
       }
-      // Vimeo
-      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-      if (vimeoMatch && vimeoMatch[1]) {
-        return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1` };
+
+      const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch && driveMatch[1]) {
+        const driveEmbed = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+        return `<iframe src="${driveEmbed}" title="${title}" allow="autoplay" allowfullscreen></iframe>`;
       }
-      // Direct MP4 / WebM
-      if (url.match(/\.(mp4|webm|ogg)(\?.*)?$/i)) {
-        return { type: 'video', src: url };
-      }
-      return { type: 'link', src: url };
+
+      const safeUrl = trimmed.replace(/"/g, "&quot;");
+      return `<video src="${safeUrl}" controls autoplay playsinline></video>`;
     }
 
-    // Video Modal Controls
-    function openVideoModal(index) {
-      activeProjectIndex = index;
-      const project = appData.projects[index];
-      document.getElementById('modalCategory').textContent = `${project.id} — ${project.category}`;
-      document.getElementById('modalTitle').textContent = project.title;
-      document.getElementById('modalDesc').textContent = project.desc;
-      document.getElementById('quickVideoUrlInput').value = project.videoUrl || '';
-
-      renderModalPlayer(project);
-
-      const modal = document.getElementById('videoModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function renderModalPlayer(project) {
-      const container = document.getElementById('modalPlayerContainer');
-      const parsed = parseEmbedUrl(project.videoUrl);
-
-      if (!parsed) {
-        const bgClass = project.theme === 'teal' ? 'card-glow-teal' : 'card-glow-crimson';
-        container.innerHTML = `
-          <div class="w-full h-full ${bgClass} flex flex-col items-center justify-center p-6 text-center space-y-3">
-            <div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-cream">
-              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-            <h4 class="text-base font-bold text-cream">معاينة مشروع: ${project.title}</h4>
-            <p class="text-xs text-mutedText max-w-md">
-              لم يتم ربط رابط فيديو لهذا المشروع بعد. الصق رابط فيديو YouTube أو MP4 في الخانة بالأسفل لتشغيله هنا مباشرة.
-            </p>
-          </div>
-        `;
-      } else if (parsed.type === 'iframe') {
-        container.innerHTML = `<iframe src="${parsed.src}" class="w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-      } else if (parsed.type === 'video') {
-        container.innerHTML = `<video src="${parsed.src}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
-      } else {
-        container.innerHTML = `
-          <div class="p-6 text-center space-y-3">
-            <p class="text-sm text-cream">تم ربط الفيديو برابط خارجي:</p>
-            <a href="${parsed.src}" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2.5 rounded-full bg-cream text-[#110d0e] font-bold text-xs">
-              فتح الفيديو في نافذة جديدة ↗
-            </a>
-          </div>
-        `;
-      }
-    }
-
-    function saveQuickVideoUrl() {
-      const url = document.getElementById('quickVideoUrlInput').value.trim();
-      appData.projects[activeProjectIndex].videoUrl = url;
-      saveDataToStorage();
-      renderModalPlayer(appData.projects[activeProjectIndex]);
-      renderProjects();
+    function openVideoModal(item) {
+      document.getElementById("modalTitle").textContent = `${item.title} — ${item.client}`;
+      document.getElementById("videoStage").innerHTML = getEmbedElement(item.videoUrl, item.title);
+      document.getElementById("videoModal").classList.add("open");
     }
 
     function closeVideoModal() {
-      const modal = document.getElementById('videoModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.getElementById('modalPlayerContainer').innerHTML = '';
+      document.getElementById("videoModal").classList.remove("open");
+      document.getElementById("videoStage").innerHTML = "";
     }
 
-    // Edit Modal Controls
-    function openEditModal() {
-      document.getElementById('editProjects').value = appData.stats.projects;
-      document.getElementById('editClients').value = appData.stats.clients;
-      document.getElementById('editViews').value = appData.stats.views;
-      document.getElementById('editWhatsapp').value = appData.contact.whatsapp;
-      document.getElementById('editInstagram').value = appData.contact.instagram;
+    document.getElementById("closeModalBtn").addEventListener("click", closeVideoModal);
+    document.getElementById("videoModal").addEventListener("click", (e) => {
+      if (e.target.id === "videoModal") closeVideoModal();
+    });
 
-      const modal = document.getElementById('editModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeVideoModal();
+    });
 
-    function closeEditModal() {
-      const modal = document.getElementById('editModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    // Live camera timecode starting at 00:00:23:08
+    let frames = 8;
+    let seconds = 23;
+    let minutes = 0;
+    let hours = 0;
 
-    function saveEditModal() {
-      appData.stats.projects = document.getElementById('editProjects').value.trim() || '00+';
-      appData.stats.clients = document.getElementById('editClients').value.trim() || '00';
-      appData.stats.views = document.getElementById('editViews').value.trim() || '00K';
-      appData.contact.whatsapp = document.getElementById('editWhatsapp').value.trim() || '+20 1XX XXX XXXX';
-      appData.contact.instagram = document.getElementById('editInstagram').value.trim() || '@camcut';
-
-      saveDataToStorage();
-      renderMeta();
-      closeEditModal();
-    }
-
-    function resetPortfolioData() {
-      appData = JSON.parse(JSON.stringify(defaultData));
-      saveDataToStorage();
-      renderMeta();
-      renderProjects();
-      closeEditModal();
-    }
-
-    // Live Camera Timecode Ticker (24fps)
-    let frames = 8, seconds = 23, minutes = 0, hours = 0;
     setInterval(() => {
-      frames++;
+      frames += 3;
       if (frames >= 24) {
         frames = 0;
-        seconds++;
+        seconds += 1;
       }
       if (seconds >= 60) {
         seconds = 0;
-        minutes++;
+        minutes += 1;
       }
       if (minutes >= 60) {
         minutes = 0;
-        hours++;
+        hours += 1;
       }
-      const pad = (n) => String(n).padStart(2, '0');
-      const tcEl = document.getElementById('liveTimecode');
-      if (tcEl) {
-        tcEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
-      }
-    }, 1000 / 24);
+      const pad = (n) => String(n).padStart(2, "0");
+      document.getElementById("liveTimecode").textContent =
+        `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
+    }, 125);
 
-    // Close modals on backdrop click or Escape key
-    document.getElementById('videoModal').addEventListener('click', (e) => {
-      if (e.target.id === 'videoModal') closeVideoModal();
-    });
-    document.getElementById('editModal').addEventListener('click', (e) => {
-      if (e.target.id === 'editModal') closeEditModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeVideoModal();
-        closeEditModal();
-      }
-    });
-
-    // Initialize Page
-    renderMeta();
-    renderProjects();
+    initAgencyInfo();
+    renderClients();
+    renderWorkGrid();
   </script>
 </body>
 </html>
