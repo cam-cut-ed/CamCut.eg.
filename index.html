@@ -32,6 +32,16 @@
       background: radial-gradient(circle at 25% 20%, rgba(19, 92, 83, 0.72) 0%, rgba(14, 42, 40, 0.55) 55%, #161112 100%);
     }
 
+    /* Folder covers: designed category covers (no video frames) */
+    .folder-cover { position: relative; }
+    .folder-shops { background: radial-gradient(circle at 30% 15%, rgba(136, 22, 38, 0.85) 0%, rgba(45, 11, 17, 0.7) 55%, #14090b 100%); }
+    .folder-doctors { background: radial-gradient(circle at 30% 15%, rgba(19, 92, 83, 0.85) 0%, rgba(14, 42, 40, 0.7) 55%, #101817 100%); }
+    .folder-ugc { background: radial-gradient(circle at 70% 20%, rgba(136, 22, 38, 0.8) 0%, rgba(58, 14, 20, 0.65) 55%, #14090b 100%); }
+    .folder-products { background: radial-gradient(circle at 70% 20%, rgba(19, 92, 83, 0.8) 0%, rgba(12, 38, 36, 0.65) 55%, #101817 100%); }
+    .folder-stripes { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 14px); pointer-events: none; }
+    .folder-frame { position: absolute; inset: 10px; border: 1px solid rgba(245, 240, 235, 0.14); border-radius: 12px; pointer-events: none; }
+    .folder-c { position: absolute; bottom: -30px; left: -12px; font-family: Inter, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: rgba(245, 240, 235, 0.06); pointer-events: none; }
+
     /* Subtle pulse for REC indicator */
     @keyframes recPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -201,18 +211,18 @@
       <span class="text-xs sm:text-sm font-semibold text-mutedText shrink-0">اشتغلنا مع</span>
 
       <div id="clientTagsContainer" class="flex flex-wrap items-center gap-2 sm:justify-end">
-        <button onclick="filterWork('ALL', this)" class="client-pill active-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cream text-[#110d0e] border border-cream transition">
-          الكل
-        </button>
-        <button onclick="filterWork('محلات', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          محلات · Shop
-        </button>
-        <button onclick="filterWork('عيادة أسنان', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          عيادة أسنان
-        </button>
-        <button onclick="filterWork('تصوير منتجات', this)" class="client-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText hover:text-cream border border-cardBorder transition">
-          تصوير منتجات · Product Photography
-        </button>
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText border border-cardBorder">
+          محلات · Shops
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText border border-cardBorder">
+          دكاترة · Doctors
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText border border-cardBorder">
+          UGC
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardSurface text-mutedText border border-cardBorder">
+          تصوير منتجات · Products
+        </span>
       </div>
     </section>
 
@@ -225,7 +235,7 @@
         </h2>
       </div>
 
-      <!-- 3x2 Portfolio Grid -->
+      <!-- Category folders grid (a folder opens its videos) -->
       <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- Cards injected dynamically via JavaScript so they can be filtered & customized -->
       </div>
@@ -499,9 +509,16 @@
         whatsapp: '+20 155 590 7923',
         instagram: '@cam_cutt.eg'
       },
+      folders: [
+        { id: 'shops',    nameAr: 'محلات',        nameEn: 'SHOPS',    desc: 'ريلز وتغطيات اتصورت جوه المحلات والبراندات.', icon: 'shop' },
+        { id: 'doctors',  nameAr: 'ريلز دكاترة',  nameEn: 'DOCTORS',  desc: 'فيديوهات لعيادات ودكاترة بنفس روح الكاميرا والأكشن.', icon: 'med' },
+        { id: 'ugc',      nameAr: 'UGC',          nameEn: 'UGC',      desc: 'محتوى UGC بلسان حقيقي وكاميرا قريبة.', icon: 'chat' },
+        { id: 'products', nameAr: 'تصوير منتجات', nameEn: 'PRODUCTS', desc: 'تصوير منتجات وبراندات بشكل سينمائي.', icon: 'box' }
+      ],
       projects: [
         {
           id: '01',
+          folder: 'shops',
           clientTag: 'محلات',
           category: 'محلات · Event reel',
           title: 'Shop 01',
@@ -512,56 +529,51 @@
         },
         {
           id: '02',
+          folder: 'doctors',
           clientTag: 'عيادة أسنان',
           category: 'أطباء · Medical',
           title: 'دكتور محمد صبحي',
           desc: 'فيديو طبي كبير بنفس روح الكاميرا والأكشن.',
           theme: 'crimson',
           placeholderBadge: false,
-          videoUrl: 'https://youtube.com/shorts/_jhNJZKQFhM'
+          videoUrl: 'https://youtube.com/shorts/wJuAhpTbBcU'
         },
         {
-          id: '03',
-          clientTag: 'Coach Ebtsam',
-          category: 'مدربين · Coaching',
-          title: 'Coach Ebtsam',
-          desc: 'ريل قصير لمدربة، بنفس روح الكاميرا والأكشن.',
+          id: '11',
+          folder: 'doctors',
+          clientTag: 'عيادة أسنان',
+          category: 'أطباء · Medical',
+          title: 'ريل دكتور 02',
+          desc: 'فيديو لدكتور بنفس روح الكاميرا والأكشن.',
           theme: 'teal',
           placeholderBadge: false,
-          videoUrl: 'https://youtube.com/shorts/kwWq1Y-nH9Y'
+          videoUrl: 'https://youtube.com/shorts/zoAX8pq8_8U'
         },
         {
           id: '04',
+          folder: 'ugc',
           clientTag: 'Golden House',
           category: 'UGC · Content',
           title: 'UGC Golden House',
           desc: 'محتوى UGC بلسان حقيقي وكاميرا قريبة.',
           theme: 'crimson',
           placeholderBadge: false,
-          videoUrl: 'https://youtube.com/shorts/WuxrbEcpwtE'
+          videoUrl: 'https://youtube.com/shorts/QvNnr2hpkJc'
         },
         {
           id: '05',
+          folder: 'ugc',
           clientTag: 'البن التركي',
           category: 'UGC · Content',
           title: 'UGC البن التركي',
           desc: 'محتوى UGC لمحل أكل، بلسان حقيقي وكاميرا قريبة.',
           theme: 'teal',
           placeholderBadge: false,
-          videoUrl: 'https://youtube.com/shorts/mVJVCgS2yFY'
-        },
-        {
-          id: '06',
-          clientTag: 'محلات',
-          category: 'محلات · Store',
-          title: 'Max Store',
-          desc: 'فيديو قصير لمحل، بنفس روح الكاميرا والأكشن.',
-          theme: 'crimson',
-          placeholderBadge: false,
-          videoUrl: 'https://youtube.com/shorts/uKaCjj9HfkI'
+          videoUrl: 'https://youtube.com/shorts/YhLws_ltJR8'
         },
         {
           id: '07',
+          folder: 'products',
           clientTag: 'تصوير منتجات',
           category: 'تصوير منتجات · Product Photography',
           title: 'Brand Mini Me',
@@ -572,6 +584,7 @@
         },
         {
           id: '08',
+          folder: 'products',
           clientTag: 'تصوير منتجات',
           category: 'تصوير منتجات · Product Photography',
           title: 'Brand Mini Me 2',
@@ -582,6 +595,7 @@
         },
         {
           id: '09',
+          folder: 'shops',
           clientTag: 'محلات',
           category: 'محلات · Store',
           title: 'Shop 02',
@@ -592,6 +606,7 @@
         },
         {
           id: '10',
+          folder: 'shops',
           clientTag: 'محلات',
           category: 'محلات · Shop',
           title: 'براند ع الصعيد',
@@ -599,13 +614,34 @@
           theme: 'teal',
           placeholderBadge: false,
           videoUrl: 'https://youtube.com/shorts/Dl2ewpDYPmo'
+        },
+        {
+          id: '12',
+          folder: 'shops',
+          clientTag: 'محلات',
+          category: 'محلات · Market',
+          title: 'Weferss Market',
+          desc: 'فيديو لماركت، بنفس روح الكاميرا والأكشن.',
+          theme: 'crimson',
+          placeholderBadge: false,
+          videoUrl: 'https://youtube.com/shorts/5EPXHYQFh2s'
+        },
+        {
+          id: '13',
+          folder: 'ugc',
+          clientTag: 'UGC',
+          category: 'UGC · Content',
+          title: 'Elhabshy Cafe',
+          desc: 'محتوى UGC بلسان حقيقي وكاميرا قريبة.',
+          theme: 'teal',
+          placeholderBadge: false,
+          videoUrl: 'https://youtube.com/shorts/WzYOnZsy3os'
         }
       ]
     };
 
     // Load saved data from localStorage or fallback to defaultData
     let appData = JSON.parse(JSON.stringify(defaultData));
-    let currentFilter = 'ALL';
     let activeProjectIndex = 0;
 
     function saveDataToStorage() {
@@ -651,14 +687,103 @@
     // Show the first batch of cards, the button reveals the rest
     const PROJECTS_FIRST_BATCH = 6;
     let showAllProjects = false;
+    let activeFolder = null;
+
+    function folderById(id) {
+      return appData.folders.find(f => f.id === id);
+    }
+    function folderCount(id) {
+      return appData.projects.filter(p => p.folder === id).length;
+    }
+    function videosLabel(n) {
+      return n === 1 ? 'فيديو واحد' : n === 2 ? 'فيديوهين' : n + ' فيديوهات';
+    }
+    function folderIcon(icon) {
+      const common = 'class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+      switch (icon) {
+        case 'shop': return `<svg ${common}><path d="M3 9l1.2-4.2A1.5 1.5 0 0 1 5.6 3.6h12.8a1.5 1.5 0 0 1 1.4 1.2L21 9"/><path d="M3 9v11a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 20V9"/><path d="M3 9h18"/><path d="M9 21.5v-6h6v6"/></svg>`;
+        case 'med': return `<svg ${common}><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>`;
+        case 'chat': return `<svg ${common}><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>`;
+        case 'box': return `<svg ${common}><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>`;
+        case 'mic': return `<svg ${common}><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5"/></svg>`;
+        default: return `<svg ${common}><path d="M8 5v14l11-7z"/></svg>`;
+      }
+    }
+
+    function openFolder(id) {
+      activeFolder = id;
+      showAllProjects = false;
+      renderProjects();
+      const sec = document.getElementById('work');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function backToFolders() {
+      activeFolder = null;
+      showAllProjects = false;
+      renderProjects();
+    }
+
+    // Folder card: designed cover with category name + Cam Cut identity (no video frame)
+    function renderFolderCard(f) {
+      const count = folderCount(f.id);
+      const card = document.createElement('article');
+      card.onclick = () => openFolder(f.id);
+      card.className = 'group cursor-pointer bg-cardSurface border border-cardBorder hover:border-white/25 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 shadow-lg';
+      card.innerHTML = `
+        <div style="aspect-ratio:4/5" class="folder-cover folder-${f.id} flex flex-col items-center justify-center text-center p-5 overflow-hidden">
+          <div class="folder-stripes"></div>
+          <div class="folder-frame"></div>
+          <span class="folder-c">C</span>
+          <span class="absolute top-3 right-3 font-en text-[10px] font-bold tracking-widest text-cream/80 bg-black/30 border border-white/15 px-2.5 py-1 rounded-full">CAM CUT</span>
+          <span class="absolute top-3 left-3 font-en text-[11px] font-bold text-white/75 bg-black/25 px-2 py-0.5 rounded-md">${String(count).padStart(2, '0')}</span>
+          <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center text-cream mb-4 transition-all duration-300 group-hover:bg-cream group-hover:text-[#110d0e] group-hover:scale-110 shadow-md">
+            ${folderIcon(f.icon)}
+          </div>
+          <h3 class="relative z-10 text-2xl font-black text-cream">${f.nameAr}</h3>
+          <p dir="ltr" class="relative z-10 font-en text-[11px] font-semibold tracking-[0.2em] text-cream/70 mt-1">${f.nameEn}</p>
+          <span class="relative z-10 mt-4 text-[11px] font-bold text-emerald-300 bg-black/50 border border-emerald-500/30 px-2.5 py-1 rounded-full">${videosLabel(count)}</span>
+        </div>
+        <div class="p-4 sm:p-5 text-right flex-1 flex flex-col justify-between space-y-1.5 bg-[#151011]">
+          <p class="text-xs text-mutedText/90 leading-relaxed">${f.desc}</p>
+          <p class="text-[11px] font-bold text-cream pt-1">افتح القسم ←</p>
+        </div>
+      `;
+      return card;
+    }
 
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
       grid.innerHTML = '';
-      let matched = 0;
 
+      // Level 1: the category folders
+      if (!activeFolder) {
+        appData.folders.forEach(f => {
+          if (folderCount(f.id) === 0) return;
+          grid.appendChild(renderFolderCard(f));
+        });
+        document.getElementById('showMoreWrap').style.display = 'none';
+        return;
+      }
+
+      // Level 2: inside one folder - back bar + its video cards
+      const f = folderById(activeFolder);
+      const bar = document.createElement('div');
+      bar.style.gridColumn = '1 / -1';
+      bar.className = 'flex items-center justify-between gap-3 pb-1';
+      bar.innerHTML = `
+        <div class="text-right">
+          <p class="text-[11px] text-mutedText font-medium">${f.nameEn}</p>
+          <h3 class="text-lg sm:text-xl font-extrabold text-cream">${f.nameAr} · ${videosLabel(folderCount(f.id))}</h3>
+        </div>
+        <button type="button" onclick="backToFolders()" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-cream bg-[#151011] border border-white/25 hover:bg-[#20191b] transition">
+          → كل الأقسام
+        </button>
+      `;
+      grid.appendChild(bar);
+
+      let matched = 0;
       appData.projects.forEach((project, idx) => {
-        if (currentFilter !== 'ALL' && project.clientTag !== currentFilter) return;
+        if (project.folder !== activeFolder) return;
         matched++;
         if (!showAllProjects && matched > PROJECTS_FIRST_BATCH) return;
 
@@ -690,13 +815,6 @@
                 <path d="M8 5v14l11-7z"/>
               </svg>
             </div>
-
-            <!-- Bottom-Left Placeholder Badge (Cards 05 & 06) -->
-            ${project.placeholderBadge ? `
-              <span class="absolute bottom-3 left-3 text-[10px] font-medium text-white/80 bg-black/45 border border-white/10 px-2.5 py-0.5 rounded-full">
-                صورة مؤقتة
-              </span>
-            ` : ''}
           </div>
 
           <!-- Card Text Details (Right-aligned RTL) -->
@@ -728,19 +846,6 @@
 
     function toggleShowMore() {
       showAllProjects = !showAllProjects;
-      renderProjects();
-    }
-
-    // Filter Projects by Client Tag
-    function filterWork(tag, btnEl) {
-      currentFilter = tag;
-      showAllProjects = false;
-      document.querySelectorAll('.client-pill').forEach(btn => {
-        btn.classList.remove('bg-cream', 'text-[#110d0e]', 'border-cream');
-        btn.classList.add('bg-cardSurface', 'text-mutedText', 'border-cardBorder');
-      });
-      btnEl.classList.remove('bg-cardSurface', 'text-mutedText', 'border-cardBorder');
-      btnEl.classList.add('bg-cream', 'text-[#110d0e]', 'border-cream');
       renderProjects();
     }
 
