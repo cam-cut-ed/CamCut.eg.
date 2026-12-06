@@ -141,7 +141,7 @@
 
       <!-- Left Column (Camera Monitor Frame) -->
       <div class="lg:col-span-6">
-        <div id="heroFrame" onclick="openVideoModal(0)" class="cursor-pointer group relative w-full aspect-[16/10] bg-[#070606] rounded-2xl border border-cardBorder/80 shadow-2xl overflow-hidden flex items-center justify-center p-6">
+        <div id="heroFrame" onclick="openVideoModal(0)" class="cursor-pointer group relative w-full aspect-video bg-[#070606] rounded-2xl border border-cardBorder/80 shadow-2xl overflow-hidden flex items-center justify-center p-6">
           <!-- Subtle screen scanline / vignette -->
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(0,0,0,0.75)_100%)] pointer-events-none"></div>
 
@@ -1038,7 +1038,7 @@
 
     // Hero showreel: short muted looping clip. Put the file path here (e.g. 'hero.mp4' uploaded next to index.html).
     // Leave empty to keep the logo frame.
-    const heroVideoUrl = ['hero.mp4.mp4', 'hero.mp4']; // tries each file name in order
+    const heroVideoUrl = ['hero.mp4.MP4', 'hero.mp4', 'hero.mp4.mp4']; // tries each file name in order
     (function initHero() {
       if (!heroVideoUrl || (Array.isArray(heroVideoUrl) && !heroVideoUrl.length)) return;
       const frame = document.getElementById('heroFrame');
